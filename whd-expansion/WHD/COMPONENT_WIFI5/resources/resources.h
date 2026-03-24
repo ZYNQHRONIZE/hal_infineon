@@ -31,6 +31,9 @@ extern const unsigned char wifi_firmware_image_data[];
 
 #ifndef RESOURCE_READ_FROM_C_FILE
 extern uint32_t wifi_firmware_image_size;
+
+#ifdef USES_RESOURCE_FILESYSTEM
+#else 
 #ifndef __IAR_SYSTEMS_ICC__
 #ifdef CY_STORAGE_WIFI_DATA
 RESOURCE_BIN_ADD(".cy_xip.fw", FW_IMAGE_NAME, wifi_firmware_image_data, wifi_firmware_image_size);
@@ -43,6 +46,9 @@ const resource_hnd_t wifi_firmware_image = { RESOURCE_IN_MEMORY, (unsigned long)
 #else
 const resource_hnd_t wifi_firmware_image = { RESOURCE_IN_MEMORY, ((unsigned long)FW_IMAGE_SIZE - sizeof(trx_header_t)), {.mem = { (const char *) &wifi_firmware_image_data[sizeof(trx_header_t)] }}};
 #endif /* DM_43022C1 */
+#endif
+
+
 #endif /* ifndef RESOURCE_READ_FROM_C_FILE */
 
 #endif /* ifndef INCLUDED_RESOURCES_H_ */

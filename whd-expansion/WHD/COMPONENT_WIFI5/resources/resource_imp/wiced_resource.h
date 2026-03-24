@@ -236,6 +236,54 @@ extern resource_result_t resource_get_readonly_buffer(const resource_hnd_t *reso
  */
 extern resource_result_t resource_free_readonly_buffer(const resource_hnd_t *handle, const void *buffer);
 /* @} */
+
+/******************************************************
+*           Platform Filesystem Abstraction
+******************************************************/
+/* Opaque types - defined in wiced_resource_platform.h */
+typedef struct wicedfs_file wicedfs_file_t;
+typedef struct wicedfs_handle wicedfs_handle_t;
+
+extern wicedfs_handle_t resource_fs_handle;
+
+/** Open a file for reading
+ *
+ * @param[in]  fs_handle : Filesystem handle with mount point
+ * @param[out] file      : File handle to initialize
+ * @param[in]  filename  : Name of file to open
+ *
+ * @return 0 on success, -1 on failure
+ */
+int wicedfs_fopen(wicedfs_handle_t *fs_handle, wicedfs_file_t *file, const char *filename);
+
+/** Seek to position in file
+ *
+ * @param[in] file   : File handle
+ * @param[in] offset : Offset to seek to
+ * @param[in] whence : SEEK_SET, SEEK_CUR, or SEEK_END
+ *
+ * @return 0 on success, -1 on failure
+ */
+int wicedfs_fseek(wicedfs_file_t *file, long offset, int whence);
+
+/** Read data from file
+ *
+ * @param[out] ptr   : Buffer to read into
+ * @param[in]  size  : Size of each element
+ * @param[in]  count : Number of elements to read
+ * @param[in]  file  : File handle
+ *
+ * @return Number of elements successfully read
+ */
+uint32_t wicedfs_fread(void *ptr, uint32_t size, uint32_t count, wicedfs_file_t *file);
+
+/** Close file
+ *
+ * @param[in] file : File handle to close
+ *
+ * @return 0 on success, -1 on failure
+ */
+int wicedfs_fclose(wicedfs_file_t *file);
 #ifdef __cplusplus
 } /*extern "C" */
 #endif

@@ -35,6 +35,7 @@
 #include "whd_debug.h"
 #include "whd.h"
 #include "whd_utils.h"
+#include "wiced_resource_platform.h"
 
 /******************************************************
 *                      Macros

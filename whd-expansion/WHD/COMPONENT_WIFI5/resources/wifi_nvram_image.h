@@ -27,9 +27,10 @@
 CY_SECTION_WHD(CY_STORAGE_WIFI_DATA) __attribute__( (used) )
 #endif
 
-const resource_hnd_t wifi_nvram_image;
+extern const resource_hnd_t wifi_nvram_image;
 extern unsigned char wifi_nvram_image_data[];
 extern uint32_t wifi_nvram_image_size;
+#ifndef USES_RESOURCE_FILESYSTEM
 
 #ifndef __IAR_SYSTEMS_ICC__
 #ifdef CY_STORAGE_WIFI_DATA
@@ -42,7 +43,7 @@ uint32_t  wifi_nvram_image_size = (uint32_t)NVRAM_IMAGE_SIZE;
 #endif
 
 const resource_hnd_t wifi_nvram_image = { RESOURCE_IN_MEMORY, (unsigned long)NVRAM_IMAGE_SIZE, {.mem = { (char *) wifi_nvram_image_data }}};
-
+#endif
 #else /* ifndef INCLUDED_NVRAM_IMAGE_H_ */
 
 #error Wi-Fi NVRAM image included twice
